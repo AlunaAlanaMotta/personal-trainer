@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder da personal trainer</title>
+  <desc id="desc">Silhueta temporária para substituir por foto PNG com fundo transparente.</desc>
+  <rect width="900" height="1200" fill="none"/>
+  <g fill="#07110f">
+    <circle cx="450" cy="205" r="92"/>
+    <path d="M302 380c24-68 82-112 148-112s124 44 148 112l54 154c9 25-4 52-29 61s-52-4-61-29l-34-97v230h-72V493h-12v206h-72V469l-34 97c-9 25-36 38-61 29s-38-36-29-61l54-154z"/>
+    <path d="M372 700h72l-24 360c-2 30-27 54-57 54h-29l38-414z"/>
+    <path d="M456 700h72l38 414h-29c-30 0-55-24-57-54l-24-360z"/>
+  </g>
+  <path d="M218 1046c108 64 355 88 464 0" fill="none" stroke="#00c896" stroke-width="26" stroke-linecap="round"/>
+</svg>

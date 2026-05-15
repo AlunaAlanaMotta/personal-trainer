@@ -1,0 +1,141 @@
+.section {
+  background: #07110f;
+  color: #ffffff;
+  padding: 6rem 1.5rem;
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 auto;
+  max-width: 80rem;
+}
+
+.eyebrow {
+  color: var(--energy);
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1;
+  max-width: 58rem;
+}
+
+.steps {
+  display: grid;
+  gap: 1px;
+  margin: 3.5rem auto 0;
+  max-width: 80rem;
+}
+
+.step {
+  background: rgba(255, 255, 255, 0.06);
+  min-height: 20rem;
+  overflow: hidden;
+  padding: 2rem;
+  position: relative;
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.step::before {
+  background: linear-gradient(135deg, rgba(0, 200, 150, 0.22), transparent 45%);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 220ms ease;
+}
+
+.step:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-0.5rem);
+}
+
+.step:hover::before {
+  opacity: 1;
+}
+
+.number {
+  color: rgba(255, 255, 255, 0.2);
+  display: block;
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  position: relative;
+  transition:
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.step:hover .number {
+  color: var(--energy);
+  transform: scale(1.08);
+}
+
+.line {
+  background: rgba(255, 255, 255, 0.18);
+  height: 2px;
+  margin: 2rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.line::after {
+  background: var(--energy);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-100%);
+  transition: transform 260ms ease;
+}
+
+.step:hover .line::after {
+  transform: translateX(0);
+}
+
+.stepTitle {
+  font-size: 1.5rem;
+  font-weight: 900;
+  position: relative;
+}
+
+.description {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  margin-top: 1rem;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 7rem 3rem;
+  }
+
+  .header {
+    align-items: end;
+    grid-template-columns: 0.7fr 1.3fr;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,19 @@
+.page {
+  color: var(--foreground);
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+
+.content {
+  background: var(--background);
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    box-shadow: 0 -32px 90px rgba(0, 0, 0, 0.18);
+    margin-top: 100vh;
+  }
+}

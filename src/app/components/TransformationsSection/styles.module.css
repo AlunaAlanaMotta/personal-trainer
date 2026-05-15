@@ -1,0 +1,181 @@
+.section {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 2rem 1.5rem 6rem;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: #00a97d;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: #0a0a0a;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-top: 1rem;
+  max-width: 48rem;
+}
+
+.description {
+  color: #525252;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 28rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.card {
+  height: min(112vw, 430px);
+  outline: none;
+  perspective: 1000px;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--energy);
+  outline-offset: 4px;
+}
+
+.cardInner {
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 700ms ease;
+}
+
+.card:hover .cardInner,
+.card:focus .cardInner {
+  transform: rotateY(180deg);
+}
+
+.cardFace {
+  backface-visibility: hidden;
+  background: #0a0a0a;
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+}
+
+.image {
+  object-fit: cover;
+  opacity: 0.84;
+  transition: transform 700ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.beforeOverlay,
+.afterOverlay {
+  inset: 0;
+  position: absolute;
+}
+
+.beforeOverlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 70%);
+}
+
+.afterOverlay {
+  background: linear-gradient(
+    to top,
+    #001f18,
+    rgba(0, 0, 0, 0.25) 72%,
+    transparent
+  );
+}
+
+.cardContent {
+  bottom: 0;
+  color: #ffffff;
+  left: 0;
+  padding: 1.5rem;
+  position: absolute;
+  right: 0;
+}
+
+.cardLabel {
+  color: var(--energy);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  font-size: 1.875rem;
+  font-weight: 900;
+  line-height: 1.12;
+  margin-top: 0.75rem;
+}
+
+.cardText {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .header {
+    align-items: flex-end;
+    flex-direction: row;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    height: 430px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-inline: 3rem;
+  }
+}
+
+@media (hover: none) {
+  .card {
+    perspective: none;
+  }
+
+  .cardInner,
+  .card:hover .cardInner,
+  .card:focus .cardInner {
+    transform: none;
+  }
+
+  .cardBack {
+    display: none;
+  }
+}
